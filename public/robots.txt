@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://morrowcoffee.pages.dev/sitemap.xml
