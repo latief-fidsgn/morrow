@@ -22,8 +22,8 @@
 - Sambungan loop musik ada di 18.29 s (potongan di batas bar, crossfade 80 ms). Dengarkan bagian ini.
 
 ## Peringatan yang sengaja dibiarkan
-- `text_below_floor`: label frame FigCraft dan URL `morrow.pages.dev` adalah chrome UI asli, bukan teks untuk dibaca.
-- `line_unread` "morrow.pages.dev": URL tetap tampil 16.6–25.4 s. Peringatan muncul karena punch-in sempat mendorongnya keluar frame.
+- `text_below_floor`: label frame FigCraft dan URL `morrowcoffee.pages.dev` adalah chrome UI asli, bukan teks untuk dibaca.
+- `line_unread` "morrowcoffee.pages.dev": URL tetap tampil 16.6–25.4 s. Peringatan muncul karena punch-in sempat mendorongnya keluar frame.
 - `nested_media_start_basis_ambiguous`: waktu video memang lokal terhadap adegan browser.
 
 ## Shot terlemah

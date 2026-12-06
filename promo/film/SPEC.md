@@ -16,7 +16,7 @@ LOOK
 OBJECTS
 - Titik: lingkaran clay 26 px, bayangan kontak 0 6 12 rgba(0,0,0,.25) — titik dari wordmark "morrow.", pemandu mata seluruh film.
 - Kursor: panah 52 px (4.8 % tinggi frame), isi paper, garis charcoal 2 px; klik = scale .86 → 1 dalam 6 frame.
-- Jendela FigCraft (tangkapan asli), frame desain (render FigCraft asli dari design/morrow.figcraft), browser (bar 64 px, 3 titik, URL morrow.pages.dev), ponsel 390x844.
+- Jendela FigCraft (tangkapan asli), frame desain (render FigCraft asli dari design/morrow.figcraft), browser (bar 64 px, 3 titik, URL morrowcoffee.pages.dev), ponsel 390x844.
 - Wireframe hero: blok abu #4A4A4A / #5A5A5A sesuai tata letak hero asli.
 
 MOTION
@@ -30,12 +30,12 @@ SHOTS (detik film)
 2. 3.0–6.4   Fondasi — kamera ke papan Warna; titik terbang melengkung lalu 10 swatch asli meletup darinya (3.97, stagger .05), titik masuk ke swatch clay. "Start dari *desain*" (3.7–6.25).
 3. 6.35–10.0 Komponen — kamera ke sheet komponen; kursor menyeret Menu card (7.7–9.2), kamera ikut, kartu jatuh di slot halaman lalu berubah jadi kartu berfoto; punch-in 1.12.
 4. 10.1–14.0 Halaman — tarik mundur ke halaman desktop penuh, whip ke footer (11.1–12.7) dan kembali ke hero (12.9–13.8). "Detailnya *niat banget*" (11.1–13.65).
-5. 14.0–16.6 ✦ Keluar dari kanvas — hero terangkat (scale 1.06, bayangan tumbuh), FigCraft blur 12 px dan jatuh 40 px; paper membanjir dari hero; jendela browser merakit diri, URL morrow.pages.dev diketik.
+5. 14.0–16.6 ✦ Keluar dari kanvas — hero terangkat (scale 1.06, bayangan tumbuh), FigCraft blur 12 px dan jatuh 40 px; paper membanjir dari hero; jendela browser merakit diri, URL morrowcoffee.pages.dev diketik.
 6. 16.6–25.7 Hidup — klip Remotion desktop (media-start 1.4): "Terus jadi *website beneran*" (16.7–18.35), jendela maju .78→1 (18.3–19.1), punch-in 1.45 ke filter, klik "Coffee" (19.7), galeri, stempel.
 7. 25.4–30.9 Ponsel — jendela melipat jadi ponsel (clip-path 0.8 s), klip Remotion mobile sampai titik wordmark footer jatuh. "Di HP pun *tetap kece*" (26.4–30.2).
 8. 30.8–33.4 Titik jatuh — titik lepas dari ponsel, jatuh-memantul (impact 31.55), forest membanjir dari titik itu, titik melompat ke tengah, Rings beriak. "Mau website *kayak gini juga?*" (32.85).
 9. 34.2–38.5 Hubungi — titik memanjang jadi tombol "Hit me up →", kursor klik (35.6); WhatsApp 0821-1284-4181 · latief.fidsgn@gmail.com · @latief.fi; "built by Latief" Tahan sampai 38.5.
 
-BANNED: void gelap dengan benda kecil mengambang; glow/bloom/partikel; gradien ungu-biru; label mono kapital bernomor dan pill dekoratif di luar UI produk; semua elemen fade + naik; judul bergerak setelah mendarat; tiga kartu sejajar; logo di pojok; mockup UI karangan (semua UI asli: FigCraft, render desain, komponen React); domain palsu (URL = morrow.pages.dev).
+BANNED: void gelap dengan benda kecil mengambang; glow/bloom/partikel; gradien ungu-biru; label mono kapital bernomor dan pill dekoratif di luar UI produk; semua elemen fade + naik; judul bergerak setelah mendarat; tiga kartu sejajar; logo di pojok; mockup UI karangan (semua UI asli: FigCraft, render desain, komponen React); domain palsu (URL = morrowcoffee.pages.dev).
 
 QA: 1.45, 2.4, 4.6, 5.6, 9.0, 10.3, 12.0, 14.3, 15.2, 16.4, 18.0, 19.9, 24.0, 26.0, 28.0, 31.3, 32.2, 34.0, 37.5.
