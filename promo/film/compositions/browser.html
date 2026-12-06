@@ -1,0 +1,93 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf"); font-style: normal; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .br-abs { position: absolute; left: 0; top: 0; }
+    #br-paper { position: absolute; inset: 0; background: #F3F0E7; clip-path: circle(0px at 1274px 560px); }
+    #br-light { position: absolute; left: 0; top: 0; width: 1800px; height: 1800px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.55), rgba(255,255,255,0)); }
+    #br-zoom { position: absolute; inset: 0; transform-origin: 1424px 544px; }
+    #br-win { opacity: 0; position: absolute; left: 240px; top: 62px; width: 1440px; height: 956px; border-radius: 18px; overflow: hidden; background: #ECE9E1; box-shadow: 0 40px 90px rgba(37,41,35,.28); clip-path: inset(0px 0px 0px 0px round 18px); }
+    #br-bar { position: absolute; left: 0; top: 0; width: 1440px; height: 56px; background: #ECE9E1; border-bottom: 1px solid #DDD9CC; }
+    .br-tl { position: absolute; top: 22px; width: 13px; height: 13px; border-radius: 50%; background: #CBC6BA; }
+    #br-url { position: absolute; left: 470px; top: 10px; width: 500px; height: 36px; border-radius: 18px; background: #F8F6F1; text-align: center; font: 400 22px/36px "IBM Plex Mono", monospace; color: #5A6150; }
+    #br-url span { opacity: 0; }
+    #br-site { position: absolute; left: 0; top: 56px; width: 1440px; height: 900px; object-fit: fill; }
+    #br-lift { position: absolute; left: 950px; top: 356.6px; width: 648px; height: 405px; transform-origin: 50% 50%; background: #343C32 url("assets/design/desktop-page.png") 0 0 / 100% auto no-repeat; box-shadow: 0 0 0 rgba(37,41,35,0); }
+    #br-mobile, #br-mlast { position: absolute; left: 1175px; top: 118px; width: 390px; height: 844px; object-fit: fill; }
+    #br-patch { position: absolute; left: 1508px; top: 684px; width: 28px; height: 28px; border-radius: 50%; background: #343C32; }
+    #br-bezel { opacity: 0; position: absolute; left: 1161px; top: 104px; width: 418px; height: 872px; border: 14px solid #252923; border-radius: 56px; box-shadow: 0 40px 90px rgba(37,41,35,.28); }
+    .br-line { position: absolute; font: 400 104px/1.05 "Instrument Serif", serif; letter-spacing: -0.015em; color: #343C32; white-space: nowrap; }
+    .br-line em { color: #A84B26; }
+    .br-line span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="browser" data-width="1920" data-height="1080">
+    <div id="br-paper"><div id="br-light"></div></div>
+
+    <div id="br-zoom">
+      <div id="br-win">
+        <div id="br-bar">
+          <div class="br-tl" style="left:22px"></div>
+          <div class="br-tl" style="left:44px"></div>
+          <div class="br-tl" style="left:66px"></div>
+          <div id="br-url"><span>m</span><span>o</span><span>r</span><span>r</span><span>o</span><span>w</span><span>.</span><span>p</span><span>a</span><span>g</span><span>e</span><span>s</span><span>.</span><span>d</span><span>e</span><span>v</span></div>
+        </div>
+        <video id="br-site" class="clip" src="assets/clips/desktop.mp4" data-start="2.6" data-duration="9.1" data-media-start="1.4" data-track-index="1" muted playsinline></video>
+      </div>
+    </div>
+    <div id="br-lift"></div>
+
+    <video id="br-mobile" class="clip" src="assets/clips/mobile.mp4" data-start="11.5" data-duration="5.37" data-track-index="2" muted playsinline></video>
+    <img id="br-mlast" class="clip" src="assets/clips/mobile-last.png" alt="" data-start="16.85" data-duration="1.15" data-track-index="2" />
+    <div id="br-patch" class="clip" data-start="16.87" data-duration="1.13" data-track-index="3"></div>
+    <div id="br-bezel"></div>
+
+    <h2 id="br-l1" class="clip br-line" data-start="2.6" data-duration="1.75" style="left:0;top:96px;width:1920px;text-align:center">
+      <span>Terus</span> <span>jadi</span> <span><em>website</em></span> <span><em>beneran</em></span>
+    </h2>
+    <h2 id="br-l2" class="clip br-line" data-start="12.3" data-duration="4.2" style="left:200px;top:390px">
+      <span>Di</span> <span>HP</span> <span>pun</span><br /><span><em>tetap</em></span> <span><em>kece</em></span>
+    </h2>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const words = (sel, t, out) => {
+        tl.fromTo(sel + " span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.08, ease: "power2.out" }, t);
+        tl.to(sel + " span", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, out);
+      };
+
+      tl.set("#br-win", { y: 110, scale: 0.78 }, 0);
+      tl.set("#br-bezel", { scale: 0.97 }, 0);
+      tl.set("#br-light", { x: -500, y: -600 }, 0);
+      // light sweeps across the paper for the whole scene
+      tl.to("#br-light", { x: 900, y: -300, duration: 18, ease: "sine.inOut" }, 0);
+
+      // S5 · paper floods out from the lifted frame; the frame comes up to the camera
+      tl.to("#br-paper", { clipPath: "circle(2300px at 1274px 560px)", duration: 0.55, ease: "power2.inOut" }, 0.1);
+      tl.to("#br-lift", { scale: 1.06, boxShadow: "0 50px 100px rgba(37,41,35,.35)", duration: 0.35, ease: "power2.out" }, 0);
+      // to the browser content rect: 398.4, 320.9, 1123.2 x 702 (centre 960, 671.9)
+      tl.to("#br-lift", { x: 960 - 1274, y: 671.9 - 559.1, scale: 1123.2 / 648, boxShadow: "0 0 0 rgba(37,41,35,0)", duration: 0.85, ease: "power3.inOut" }, 0.35);
+      // the window assembles around it
+      tl.to("#br-win", { opacity: 1, duration: 0.3, ease: "power1.out" }, 1.15);
+      tl.fromTo("#br-bar", { y: -56 }, { y: 0, duration: 0.6, ease: "expo.out" }, 1.2);
+      tl.to("#br-url span", { opacity: 1, duration: 0.01, stagger: 0.03 }, 1.6);
+      tl.to("#br-lift", { opacity: 0, duration: 0.2, ease: "power1.inOut" }, 2.62);
+
+      // S6 · the live site
+      words("#br-l1", 2.7, 4.15);
+      tl.to("#br-win", { y: 0, scale: 1, duration: 0.8, ease: "power2.inOut" }, 4.3);
+      tl.to("#br-zoom", { scale: 1.45, duration: 0.45, ease: "power3.out" }, 5.3);
+      tl.to("#br-zoom", { scale: 1, duration: 0.55, ease: "power2.inOut" }, 6.6);
+
+      // S7 · the window folds into a phone
+      tl.to("#br-bar", { y: -56, duration: 0.35, ease: "power3.in" }, 11.4);
+      tl.to("#br-win", { clipPath: "inset(56px 115px 56px 935px round 42px)", duration: 0.8, ease: "power3.inOut" }, 11.4);
+      tl.fromTo("#br-mobile", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 11.5);
+      tl.to("#br-bezel", { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 11.95);
+      words("#br-l2", 12.4, 16.2);
+
+      window.__timelines["browser"] = tl;
+    })();
+  </script>
+</template>

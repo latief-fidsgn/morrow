@@ -1,0 +1,179 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf"); font-style: normal; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans.ttf"); font-weight: 100 1000; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #cv-all { position: absolute; inset: 0; }
+    #cv-ui { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    /* The FigCraft canvas area of the real window: 296..1681 x 40..1080 */
+    #cv-canvas { position: absolute; left: 296px; top: 40px; width: 1385px; height: 1040px; overflow: hidden; background: #D9D6CC; }
+    #cv-grid { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(52,60,50,.55) 1.2px, transparent 1.6px); background-size: 24px 24px; opacity: .10; }
+    #cv-cam { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+    #cv-world { position: absolute; left: 0; top: 0; }
+    .cv-abs { position: absolute; left: 0; top: 0; }
+    .cv-label { position: absolute; font: 500 26px "DM Sans", sans-serif; color: #6E6A60; white-space: nowrap; }
+    #cv-wire { width: 1440px; height: 1300px; background: #F1EFE9; }
+    #cv-wire div { position: absolute; background: #CBC7BC; border-radius: 10px; }
+    #cv-page { width: 1440px; height: 9459px; clip-path: circle(0px at 305px 646px); }
+    #cv-warna { width: 1440px; height: 880px; border-radius: 32px; overflow: hidden; background: #F3F0E7 url("assets/design/foundations.png") 0 0 / 1440px auto no-repeat; }
+    #cv-warna-mask { position: absolute; left: 50px; top: 296px; width: 1330px; height: 560px; background: #F3F0E7; }
+    .cv-sw { opacity: 0; position: absolute; width: 240px; height: 250px; background-image: url("assets/design/foundations.png"); background-size: 1440px auto; background-repeat: no-repeat; }
+    #cv-comp { width: 1660px; height: 1060px; border-radius: 32px; background: #F3F0E7 url("assets/design/components.png") 50px 50px / 1560px auto no-repeat; }
+    #cv-slot { width: 429px; height: 459px; border-radius: 24px; background: #DDD9CC; outline: 3px dashed #9C9888; outline-offset: -3px; }
+    #cv-card { opacity: 0; width: 429px; height: 460px; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(37,41,35,0); }
+    #cv-card img { width: 429px; height: 460px; display: block; }
+    #cv-dot { width: 30px; height: 30px; border-radius: 50%; background: #A84B26; box-shadow: 0 6px 12px rgba(0,0,0,.25); }
+    .cv-line { position: absolute; font: 400 104px/1 "Instrument Serif", serif; letter-spacing: -0.015em; color: #343C32; white-space: nowrap; }
+    .cv-line em { color: #A84B26; }
+    .cv-line span { display: inline-block; }
+    #cv-cursor { position: absolute; left: 0; top: 0; width: 52px; height: 52px; transform-origin: 6px 4px; filter: drop-shadow(0 4px 8px rgba(37,41,35,.35)); }
+  </style>
+  <div id="root" data-composition-id="canvas" data-width="1920" data-height="1080">
+    <div id="cv-all">
+      <img id="cv-ui" src="assets/design/figcraft-ui.png" alt="" />
+      <div id="cv-canvas">
+        <div id="cv-grid"></div>
+        <div id="cv-cam">
+          <div id="cv-world">
+            <!-- Desktop page frame: wireframe first, the real FigCraft render opens from the dot -->
+            <div class="cv-label" style="left:0;top:-40px">MORROW — Desktop 1440</div>
+            <div id="cv-wire" class="cv-abs">
+              <div style="left:12px;top:72px;width:1416px;height:820px;border-radius:40px;background:#DCD8CE"></div>
+              <div style="left:56px;top:24px;width:88px;height:26px"></div>
+              <div style="left:504px;top:28px;width:370px;height:18px"></div>
+              <div style="left:1236px;top:14px;width:148px;height:44px;border-radius:22px"></div>
+              <div style="left:68px;top:340px;width:194px;height:34px;border-radius:17px"></div>
+              <div style="left:70px;top:412px;width:796px;height:104px"></div>
+              <div style="left:68px;top:552px;width:250px;height:118px"></div>
+              <div style="left:68px;top:702px;width:504px;height:20px"></div>
+              <div style="left:68px;top:734px;width:230px;height:20px"></div>
+              <div style="left:68px;top:788px;width:154px;height:48px;border-radius:24px"></div>
+              <div style="left:234px;top:788px;width:174px;height:48px;border-radius:24px"></div>
+              <div style="left:972px;top:619px;width:400px;height:217px;border-radius:28px"></div>
+              <div style="left:0;top:904px;width:1440px;height:58px;border-radius:0"></div>
+              <div style="left:56px;top:1060px;width:600px;height:84px"></div>
+              <div style="left:56px;top:1150px;width:420px;height:84px"></div>
+            </div>
+            <img id="cv-page" class="cv-abs" src="assets/design/desktop-page.png" alt="" />
+            <div id="cv-slot" class="cv-abs" style="left:56px;top:1488px"></div>
+
+            <!-- Foundations: colour tokens -->
+            <div class="cv-label" style="left:-1640px;top:-80px">Foundations · Warna</div>
+            <div id="cv-warna" class="cv-abs" style="left:-1640px;top:-40px">
+              <div id="cv-warna-mask"></div>
+              <div id="cv-sw0" class="cv-sw" style="left:64px;top:309px;background-position:-64px -309px"></div>
+              <div id="cv-sw1" class="cv-sw" style="left:324px;top:309px;background-position:-324px -309px"></div>
+              <div id="cv-sw2" class="cv-sw" style="left:584px;top:309px;background-position:-584px -309px"></div>
+              <div id="cv-sw3" class="cv-sw" style="left:844px;top:309px;background-position:-844px -309px"></div>
+              <div id="cv-sw4" class="cv-sw" style="left:1104px;top:309px;background-position:-1104px -309px"></div>
+              <div id="cv-sw5" class="cv-sw" style="left:64px;top:580px;background-position:-64px -580px"></div>
+              <div id="cv-sw6" class="cv-sw" style="left:324px;top:580px;background-position:-324px -580px"></div>
+              <div id="cv-sw7" class="cv-sw" style="left:584px;top:580px;background-position:-584px -580px"></div>
+              <div id="cv-sw8" class="cv-sw" style="left:844px;top:580px;background-position:-844px -580px"></div>
+              <div id="cv-sw9" class="cv-sw" style="left:1104px;top:580px;background-position:-1104px -580px"></div>
+            </div>
+
+            <!-- Components sheet -->
+            <div class="cv-label" style="left:-1800px;top:1260px">Components</div>
+            <div id="cv-comp" class="cv-abs" style="left:-1800px;top:1300px"></div>
+            <div id="cv-card" class="cv-abs"><img src="assets/design/menu-card.png" alt="" /></div>
+            <div id="cv-dot" class="cv-abs"></div>
+          </div>
+        </div>
+      </div>
+      <img class="cv-abs" src="assets/design/fc-toolbar.png" alt="" style="left:724px;top:1016px;width:530px;height:56px" />
+      <img class="cv-abs" src="assets/design/fc-help.png" alt="" style="left:1626px;top:1026px;width:44px;height:44px" />
+    </div>
+
+    <h2 id="cv-l1" class="clip cv-line" data-start="3.6" data-duration="2.7" style="left:484px;top:806px">
+      <span>Start</span> <span>dari</span> <span><em>desain</em></span>
+    </h2>
+    <h2 id="cv-l2" class="clip cv-line" data-start="11" data-duration="2.7" style="left:340px;top:400px;line-height:1.05">
+      <span>Detailnya</span><br /><span><em>niat</em></span> <span><em>banget</em></span>
+    </h2>
+
+    <svg id="cv-cursor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 3 L4 19 L8.6 15 L11.6 21.4 L14.4 20.1 L11.5 13.9 L17.6 13.6 Z" fill="#F3F0E7" stroke="#252923" stroke-width="1.3" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      // Camera: world point (wx, wy) sits at canvas-local anchor (ax, ay) at scale s.
+      const cam = (t, wx, wy, s, ax, ay, d, ease) => {
+        tl.to("#cv-cam", { x: ax, y: ay, scale: s, duration: d, ease }, t);
+        tl.to("#cv-world", { x: -wx, y: -wy, duration: d, ease }, t);
+      };
+      const D = 15; // half the dot
+      const words = (sel, t, out) => {
+        tl.fromTo(sel + " span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.08, ease: "power2.out" }, t);
+        tl.to(sel + " span", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, out);
+      };
+
+      // Start: hero framed at 0.9 on the canvas; the grid breathes all the way.
+      tl.set("#cv-cam", { x: 692, y: 520, scale: 0.9 }, 0);
+      tl.set("#cv-world", { x: -720, y: -452 }, 0);
+      tl.set("#cv-dot", { x: 1567 - D, y: 885 - D, scale: 1 }, 0);
+      tl.set("#cv-card", { x: -1750, y: 1770, scale: 1 }, 0);
+      tl.set("#cv-cursor", { x: 1760, y: 960, scale: 1 }, 0);
+      
+      tl.fromTo("#cv-grid", { opacity: 0.06 }, { opacity: 0.13, duration: 2, ease: "sine.inOut", yoyo: true, repeat: 6 }, 0);
+
+      // S1 · the dot is carried in and dropped on the period of "Stay."
+      cam(0, 720, 452, 0.93, 692, 520, 3, "sine.inOut");
+      tl.to("#cv-cursor", { x: 618, y: 742, duration: 1.3, ease: "power3.out" }, 0.25);
+      tl.to("#cv-dot", { x: 305 - D, y: 646 - D, duration: 1.3, ease: "power3.out" }, 0.25);
+      tl.to("#cv-cursor", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1 }, 1.66);
+      tl.fromTo("#cv-dot", { scale: 1.35 }, { scale: 1, duration: 0.5, ease: "back.out(2.4)" }, 1.68);
+      tl.to("#cv-page", { clipPath: "circle(2400px at 305px 646px)", duration: 0.95, ease: "power2.inOut" }, 1.75);
+      tl.set("#cv-page", { clipPath: "circle(20000px at 305px 646px)" }, 2.75);
+      tl.to("#cv-cursor", { x: 1400, y: 1180, duration: 0.7, ease: "power3.in" }, 2.1);
+
+      // S2 · the dot flies to the colour board and the tokens burst out of it
+      cam(3.0, -920, 400, 0.7, 692, 390, 1.0, "power2.inOut");
+      tl.to("#cv-dot", { x: -936 - D, duration: 0.95, ease: "power2.inOut" }, 3.0);
+      tl.to("#cv-dot", { keyframes: [{ y: 300 - D, duration: 0.45, ease: "power2.out" }, { y: 527 - D, duration: 0.5, ease: "power2.in" }] }, 3.0);
+      tl.to("#cv-dot", { scale: 1.6, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.0);
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].forEach((i) => {
+        const c = i % 5, r = Math.floor(i / 5);
+        const cx = 64 + 260 * c + 120, cy = 309 + 271 * r + 125; // cell centre, board-local
+        const dx = 704 - cx, dy = 567 - cy; // offset to the dot (board-local)
+        tl.fromTo("#cv-sw" + i, { x: dx, y: dy, scale: 0.15, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.6)" }, 3.97 + i * 0.05);
+      });
+      // the dot settles into its own token: clay
+      tl.to("#cv-dot", { x: -936 - D, y: 615 - D, duration: 0.35, ease: "power2.inOut" }, 5.0);
+      tl.to("#cv-dot", { scale: 0, duration: 0.25, ease: "power3.in" }, 5.3);
+      tl.fromTo("#cv-sw7", { scale: 1 }, { scale: 1.06, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, 5.5);
+      cam(4.0, -920, 400, 0.73, 692, 390, 2.4, "sine.inOut");
+      words("#cv-l1", 3.7, 6.05);
+
+      // S3 · a Menu card is pulled off the component sheet and dropped into the page
+      cam(6.35, -1535.5, 2000, 0.8, 692, 520, 0.9, "power2.inOut");
+      tl.to("#cv-cursor", { x: 1040, y: 470, duration: 0.65, ease: "power3.out" }, 6.95);
+      tl.to("#cv-cursor", { scale: 0.86, duration: 0.08 }, 7.68);
+      tl.set("#cv-card", { opacity: 1 }, 7.7);
+      tl.to("#cv-card", { scale: 1.04, boxShadow: "0 40px 80px rgba(37,41,35,.30)", duration: 0.2, ease: "power2.out" }, 7.72);
+      tl.to("#cv-card", { x: 56, y: 1488, duration: 1.4, ease: "power2.inOut" }, 7.8);
+      cam(7.8, 270.5, 1717.5, 0.8, 692, 520, 1.4, "power2.inOut");
+      tl.to("#cv-cursor", { keyframes: [{ x: 1052, y: 462, duration: 0.7, ease: "sine.inOut" }, { x: 1040, y: 470, duration: 0.7, ease: "sine.inOut" }] }, 7.8);
+      tl.to("#cv-card", { scale: 1, boxShadow: "0 30px 60px rgba(37,41,35,0)", duration: 0.18, ease: "power2.in" }, 9.2);
+      tl.to("#cv-cursor", { scale: 1, duration: 0.08 }, 9.2);
+      tl.set("#cv-slot", { opacity: 0 }, 9.38);
+      tl.to("#cv-card", { opacity: 0, duration: 0.4, ease: "power1.inOut" }, 9.4);
+      cam(9.2, 270.5, 1717.5, 1.12, 692, 520, 0.45, "power3.out");
+      tl.to("#cv-cursor", { x: 1500, y: 1150, duration: 0.6, ease: "power3.in" }, 9.55);
+
+      // S4 · the whole page, top to bottom and back
+      cam(10.1, 720, 1717.5, 0.45, 978, 520, 0.9, "power2.inOut");
+      cam(11.1, 720, 8304, 0.45, 978, 520, 1.6, "power2.inOut");
+      cam(12.9, 720, 452, 0.45, 978, 520, 0.9, "power3.inOut");
+      words("#cv-l2", 11.1, 13.45);
+
+      // S5 · the frame lifts off (picked up by the browser scene); the editor falls away
+      tl.to("#cv-all", { y: 40, opacity: 0, filter: "blur(12px)", duration: 0.5, ease: "power3.in" }, 14.0);
+
+      window.__timelines["canvas"] = tl;
+    })();
+  </script>
+</template>

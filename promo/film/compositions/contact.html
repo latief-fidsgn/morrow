@@ -1,0 +1,108 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Regular.ttf"); font-style: normal; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; }
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/DMSans.ttf"); font-weight: 100 1000; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .ct-abs { position: absolute; left: 0; top: 0; }
+    #ct-forest { position: absolute; inset: 0; background: #343C32; clip-path: circle(0px at 1480px 1000px); }
+    #ct-glow { position: absolute; left: 0; top: 0; width: 1600px; height: 1600px; border-radius: 50%; background: radial-gradient(closest-side, rgba(243,240,231,.06), rgba(243,240,231,0)); }
+    #ct-rings { position: absolute; left: 260px; top: -134px; width: 1400px; height: 1400px; }
+    #ct-dot { opacity: 0; width: 26px; height: 26px; border-radius: 50%; background: #A84B26; box-shadow: 0 6px 12px rgba(0,0,0,.25); }
+    #ct-title { position: absolute; left: 0; top: 214px; width: 1920px; text-align: center; font: 400 104px/1.05 "Instrument Serif", serif; letter-spacing: -0.015em; color: #F3F0E7; white-space: nowrap; }
+    #ct-title em { color: #E39A72; }
+    #ct-title span { display: inline-block; }
+    #ct-btn { position: absolute; left: 770px; top: 520px; width: 380px; height: 92px; border-radius: 46px; background: #A84B26; }
+    #ct-btn-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 14px; font: 500 34px "DM Sans", sans-serif; color: #F3F0E7; }
+    #ct-contacts { position: absolute; left: 0; top: 694px; width: 1920px; display: flex; justify-content: center; gap: 60px; font: 500 34px "DM Sans", sans-serif; color: #F3F0E7; }
+    .ct-item { display: flex; align-items: center; gap: 14px; }
+    .ct-item svg { width: 34px; height: 34px; }
+    #ct-credit { position: absolute; left: 0; top: 820px; width: 1920px; text-align: center; color: #B8B6A4; font: 400 30px/1.5 "DM Sans", sans-serif; }
+    #ct-credit b { display: block; font: italic 400 42px/1.3 "Instrument Serif", serif; color: #F3F0E7; }
+    #ct-cursor { position: absolute; left: 0; top: 0; width: 52px; height: 52px; transform-origin: 6px 4px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+  </style>
+  <div data-hf-id="hf-qo5x" id="root" data-composition-id="contact" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-b4bq" id="ct-forest">
+      <div data-hf-id="hf-gm7a" id="ct-glow"></div>
+      <svg data-hf-id="hf-8vjf" id="ct-rings" viewBox="0 0 1400 1400" aria-hidden="true">
+        <g data-hf-id="hf-lojv" fill="none" stroke="rgba(243,240,231,.07)" stroke-width="22">
+          <circle data-hf-id="hf-a1tn" class="ct-ring" cx="700" cy="700" r="80" />
+          <circle data-hf-id="hf-luaa" class="ct-ring" cx="700" cy="700" r="160" />
+          <circle data-hf-id="hf-lwr3" class="ct-ring" cx="700" cy="700" r="240" />
+          <circle data-hf-id="hf-6b0k" class="ct-ring" cx="700" cy="700" r="320" />
+          <circle data-hf-id="hf-spn9" class="ct-ring" cx="700" cy="700" r="400" />
+          <circle data-hf-id="hf-j9h9" class="ct-ring" cx="700" cy="700" r="480" />
+          <circle data-hf-id="hf-cha6" class="ct-ring" cx="700" cy="700" r="560" />
+          <circle data-hf-id="hf-kta3" class="ct-ring" cx="700" cy="700" r="640" />
+        </g>
+      </svg>
+    </div>
+
+    <h2 data-hf-id="hf-a1yj" id="ct-title" class="clip" data-start="2" data-duration="5.7">
+      <span>Mau</span> <span>website</span> <span><em>kayak</em></span> <span><em>gini</em></span> <span><em>juga?</em></span>
+    </h2>
+
+    <div data-hf-id="hf-m8xk" id="ct-btn" class="clip" data-start="3.4" data-duration="4.3">
+      <div data-hf-id="hf-i96p" id="ct-btn-label">Hit me up
+        <svg data-hf-id="hf-gwgp" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F3F0E7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path data-hf-id="hf-8gds" d="M5 12h14" /><path data-hf-id="hf-bnog" d="m12 5 7 7-7 7" /></svg>
+      </div>
+    </div>
+    <div data-hf-id="hf-n157" id="ct-dot" class="ct-abs"></div>
+
+    <div data-hf-id="hf-6iq4" id="ct-contacts" class="clip" data-start="4.9" data-duration="2.8">
+      <div data-hf-id="hf-8oi7" class="ct-item"><svg data-hf-id="hf-vvie" viewBox="0 0 24 24" fill="none" stroke="#E39A72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path data-hf-id="hf-2fyj" d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg><span data-hf-id="hf-mmnz">WhatsApp 0821-1284-4181</span></div>
+      <div data-hf-id="hf-yasv" class="ct-item"><svg data-hf-id="hf-mslm" viewBox="0 0 24 24" fill="none" stroke="#E39A72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect data-hf-id="hf-y1eg" x="2" y="4" width="20" height="16" rx="2" /><path data-hf-id="hf-3xbp" d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg><span data-hf-id="hf-9jnk">latief.fidsgn@gmail.com</span></div>
+      <div data-hf-id="hf-xwhu" class="ct-item"><svg data-hf-id="hf-n6wn" viewBox="0 0 24 24" fill="none" stroke="#E39A72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect data-hf-id="hf-qquo" x="2" y="2" width="20" height="20" rx="5" /><path data-hf-id="hf-9yvx" d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line data-hf-id="hf-xann" x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg><span data-hf-id="hf-pj5v">@latief.fi</span></div>
+    </div>
+
+    <div data-hf-id="hf-f7eq" id="ct-credit" class="clip" data-start="5.15" data-duration="2.55">
+      <b data-hf-id="hf-g0si">built by Latief</b></div>
+
+    <svg data-hf-id="hf-al5k" id="ct-cursor" viewBox="0 0 24 24" aria-hidden="true">
+      <path data-hf-id="hf-eb3k" d="M4 3 L4 19 L8.6 15 L11.6 21.4 L14.4 20.1 L11.5 13.9 L17.6 13.6 Z" fill="#F3F0E7" stroke="#252923" stroke-width="1.3" stroke-linejoin="round" />
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      const R = 13; // half the dot
+
+      tl.set("#ct-dot", { x: 1521.5 - R, y: 698 - R, scale: 19 / 26 }, 0);
+      tl.set("#ct-cursor", { x: 1500, y: 1140, scale: 1 }, 0);
+      tl.set("#ct-glow", { x: -200, y: -400 }, 0);
+      tl.to("#ct-glow", { x: 700, y: -150, duration: 7.7, ease: "sine.inOut" }, 0);
+      tl.fromTo("#ct-rings", { scale: 0.96 }, { scale: 1.04, duration: 7.7, ease: "sine.inOut", transformOrigin: "50% 50%" }, 0);
+
+      // S8 · the footer dot slips out of the phone, falls, and floods the frame forest
+      tl.set("#ct-dot", { opacity: 1 }, 0.07);
+      tl.to("#ct-dot", { scale: 1, duration: 0.3, ease: "power2.out" }, 0.1);
+      tl.to("#ct-dot", { x: 1480 - R, duration: 0.65, ease: "sine.inOut" }, 0.15);
+      tl.to("#ct-dot", { keyframes: [
+        { y: 668 - R, duration: 0.2, ease: "power2.out" },
+        { y: 1000 - R, duration: 0.4, ease: "power2.in" },
+        { y: 950 - R, duration: 0.15, ease: "power2.out" },
+        { y: 1000 - R, duration: 0.15, ease: "power2.in" },
+      ] }, 0.15);
+      tl.to("#ct-forest", { clipPath: "circle(2400px at 1480px 1000px)", duration: 0.6, ease: "power2.inOut" }, 0.75);
+      // it hops to the middle of the frame
+      tl.to("#ct-dot", { x: 960 - R, duration: 0.65, ease: "power2.inOut" }, 1.2);
+      tl.to("#ct-dot", { keyframes: [{ y: 430 - R, duration: 0.35, ease: "power2.out" }, { y: 566 - R, duration: 0.3, ease: "power2.in" }] }, 1.2);
+      tl.fromTo(".ct-ring", { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 1.4, stagger: 0.08, ease: "power3.out" }, 1.8);
+
+      tl.fromTo("#ct-title span", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.15, stagger: 0.08, ease: "power2.out" }, 2.05);
+
+      // S9 · the dot stretches into the button, and the button is clicked
+      tl.set("#ct-dot", { opacity: 0 }, 3.42);
+      tl.fromTo("#ct-btn", { scaleX: 26 / 380, scaleY: 26 / 92 }, { scaleX: 1, scaleY: 1, duration: 0.55, ease: "back.out(1.5)" }, 3.4);
+      tl.fromTo("#ct-btn-label", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 3.8);
+      tl.to("#ct-cursor", { x: 1090, y: 576, duration: 0.7, ease: "power3.out" }, 4.0);
+      tl.to("#ct-cursor", { scale: 0.86, duration: 0.08, yoyo: true, repeat: 1 }, 4.78);
+      tl.to("#ct-btn", { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1, ease: "power1.inOut" }, 4.8);
+      tl.fromTo(".ct-item", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, stagger: 0.12, ease: "power2.out" }, 4.92);
+      tl.to("#ct-cursor", { x: 1260, y: 1160, duration: 0.6, ease: "power3.in" }, 5.3);
+      tl.fromTo("#ct-credit", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out" }, 5.15);
+
+      window.__timelines["contact"] = tl;
+    })();
+  </script>
+</template>
